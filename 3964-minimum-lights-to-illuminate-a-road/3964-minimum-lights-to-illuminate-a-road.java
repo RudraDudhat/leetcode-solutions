@@ -12,17 +12,17 @@ class Solution {
             vis[max+1]--;
         }
 
-        for(int i=1;i<n+1;i++){
-            vis[i] += vis[i-1];
-        }
-
         int cnt = 0;
+        int curr = 0;
+        int currBulb = -1;
 
         for(int i=0;i<n;i++){
-            if(vis[i]>=1) continue;
+            curr += vis[i];
 
-            cnt++;
-            i += 2;
+            if(curr==0 && currBulb < i){
+                cnt++;
+                currBulb = i+2;
+            }
         }
 
         return cnt;
